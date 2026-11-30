@@ -170,7 +170,8 @@ function buildGeometry(
       const b = row * cols + nextCol;
       const c = (row + 1) * cols + col;
       const d = (row + 1) * cols + nextCol;
-      indices.push(a, c, b, b, c, d);
+      // Use outward-facing triangles for consistent cloth lighting.
+      indices.push(a, b, c, b, d, c);
     }
   }
 
@@ -266,7 +267,7 @@ function createSleeve(sign: 1 | -1, lowDetail: boolean): { panel: ClothPanel; an
   const matrix = new THREE.Matrix4()
     .makeTranslation(anchor.x, anchor.y, anchor.z)
     .multiply(new THREE.Matrix4().makeRotationZ(-sign * S.sleeveDroop))
-    .multiply(new THREE.Matrix4().makeRotationY(sign * S.sleeveForward));
+    .multiply(new THREE.Matrix4().makeRotationY(-sign * S.sleeveForward));
 
   const seamFactor = HERO_TSHIRT.appearance.seamDarkness;
   const washed = HERO_TSHIRT.appearance.washedStrength;
@@ -274,14 +275,16 @@ function createSleeve(sign: 1 | -1, lowDetail: boolean): { panel: ClothPanel; an
 
   for (let row = 0; row < rows; row += 1) {
     const t = row / (rows - 1);
-    const radiusY = 0.082 - 0.012 * t;
-    const radiusZ = 0.098 - 0.014 * t;
+    // A clearer taper gives the sleeve a soft shoulder and a narrower cuff.
+    const easedT = t * t * (3 - 2 * t);
+    const radiusY = 0.076 - 0.019 * easedT;
+    const radiusZ = 0.092 - 0.022 * easedT;
     const inset = S.sleeveLength * t;
 
     for (let col = 0; col < cols; col += 1) {
       const index = row * cols + col;
       const theta = (col / cols) * Math.PI * 2;
-      const [sy, sz] = superellipse(theta, 2.6);
+      const [sy, sz] = superellipse(theta, 2.1);
       const wrinkle = S.wrinkle * 0.8 * clothNoise(col * 0.7, row * 0.9);
 
       vertex.set(

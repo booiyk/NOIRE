@@ -115,13 +115,13 @@ export const HERO_TSHIRT: TshirtConfig = {
     /** Ketebalan badan depan-belakang (setengah). */
     depth: 0.138,
     /** Bahu jatuh di tepi. */
-    shoulderDrop: 0.028,
+    shoulderDrop: 0.034,
     /** Kebulatan penampang: 2 = elips, 3–4 = kotak (boxy fit). */
-    boxiness: 3.1,
+    boxiness: 2.4,
     /** Panjang lengan. */
-    sleeveLength: 0.115,
+    sleeveLength: 0.14,
     /** Sudut lengan ke bawah (radian). */
-    sleeveDroop: 0.22,
+    sleeveDroop: 0.32,
     /** Sudut lengan ke depan (radian). */
     sleeveForward: 0.16,
     /** Melengkung halus pada hem. */

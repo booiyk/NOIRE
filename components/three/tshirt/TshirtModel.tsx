@@ -207,9 +207,15 @@ function ProceduralTshirt({ mode, reducedMotion, lowDetail }: Omit<TshirtModelPr
       {garment.sleeves.map(({ panel }) => (
         <mesh key={panel.geometry.uuid} geometry={panel.geometry} material={material} castShadow receiveShadow />
       ))}
-      {/* Rib kerah: pita pendek mengelilingi lubang leher */}
-      <mesh position={[0, 0.638, 0]} scale={[1, 0.72, 1]} material={material} castShadow>
-        <cylinderGeometry args={[0.114, 0.108, 0.058, 56, 1, true]} />
+      {/* Binding kerah tipis mengikuti oval lubang leher. */}
+      <mesh
+        position={[0, 0.654, 0]}
+        rotation={[Math.PI / 2, 0, 0]}
+        scale={[1, 0.7, 1]}
+        material={material}
+        castShadow
+      >
+        <torusGeometry args={[0.092, 0.006, 12, 64]} />
       </mesh>
     </group>
   );
